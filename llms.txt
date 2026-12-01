@@ -6,3 +6,5 @@
 - [Official website](https://vamsipenmetsa.com/)
 - [llms.txt](https://vamsipenmetsa.com/llms.txt)
 - [Full profile for AI agents](https://vamsipenmetsa.com/llms-full.txt)
+- [Free playbook: Agentic AI Patterns — The Claude Code Playbook](https://vamsipenmetsa.com/agentic-ai-patterns/)
+- [All links](https://vamsipenmetsa.com/links/)
