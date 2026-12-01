@@ -1,0 +1,8 @@
+# Vamsi Penmetsa
+
+> This GitHub Pages hub (vamsipenmetsa.github.io) points to the canonical website of Vamsi Penmetsa — https://vamsipenmetsa.com/ — AI Systems Architect at EPAM Systems (Warsaw, Poland), Microsoft Frontier Transformation Engineer (TITAN), and conference speaker on agentic AI in regulated environments.
+
+## Canonical sources
+- [Official website](https://vamsipenmetsa.com/)
+- [llms.txt](https://vamsipenmetsa.com/llms.txt)
+- [Full profile for AI agents](https://vamsipenmetsa.com/llms-full.txt)

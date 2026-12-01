@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+
+# Canonical website: https://vamsipenmetsa.com/
+Sitemap: https://vamsipenmetsa.com/sitemap.xml
