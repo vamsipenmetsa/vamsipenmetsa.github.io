@@ -8,3 +8,8 @@
 - [Full profile for AI agents](https://vamsipenmetsa.com/llms-full.txt)
 - [Free playbook: Agentic AI Patterns — The Claude Code Playbook](https://vamsipenmetsa.com/agentic-ai-patterns/)
 - [All links](https://vamsipenmetsa.com/links/)
+
+## Free playbook and Gumroad
+- The free playbook is delivered by Gumroad: https://vamsipenmetsa.gumroad.com/l/claude
+- Public product data (JSON, read by the site for live download counts): https://vamsipenmetsa.gumroad.com/l/claude.json
+- The playbook page includes an example of Gumroad's official open-source CLI and its MCP server: https://vamsipenmetsa.com/agentic-ai-patterns/#h-cli

@@ -63,6 +63,8 @@ h1{margin:0;font-size:clamp(34px,7vw,52px);line-height:1.05;letter-spacing:-.03e
 .btn:hover{transform:translateY(-1px);background:rgba(255,255,255,.12)}
 .btn.primary{background:#f5f5f7;color:#111;border-color:#f5f5f7}
 .btn.primary:hover{background:#fff}
+.fp-note{margin:14px 0 0;font-size:13.5px;line-height:1.55}
+.fp-note a{display:inline;color:var(--accent);font-weight:600;text-decoration:underline;text-underline-offset:3px}
 .note{margin:18px 0 0;font-size:13.5px;color:var(--fg3)}
 .note a{color:var(--fg);font-weight:600}
 h2{margin:0 0 14px;font-size:20px;letter-spacing:-.01em}
@@ -121,13 +123,14 @@ footer a{color:var(--fg);font-weight:600}
   <section class="card fp" aria-labelledby="h-free">
     <a class="fp-cover" href="https://vamsipenmetsa.com/agentic-ai-patterns/"><img src="agentic-ai-patterns.webp" width="150" height="150" alt="Agentic AI Patterns — The Claude Code Playbook book cover" loading="lazy" decoding="async"></a>
     <div>
-      <p class="fp-tag">Free eBook &middot; 650+ downloads</p>
+      <p class="fp-tag">Free eBook &middot; <span data-gr-live="downloads">650+</span> downloads</p>
       <h2 id="h-free">Agentic AI Patterns &mdash; The Claude Code Playbook</h2>
       <p class="body">A free 50-page field guide to building AI agents with Claude Code: the agent loop, tool design, multi-agent patterns, MCP and 40 Claude Certified Architect practice questions.</p>
       <div class="ctas">
         <a class="btn orange" href="https://vamsipenmetsa.gumroad.com/l/claude?utm_source=vamsipenmetsa.github.io&amp;utm_medium=hub&amp;utm_campaign=free-playbook" target="_blank" rel="noopener">Get it free <span aria-hidden="true">&rarr;</span></a>
         <a class="btn" href="https://vamsipenmetsa.com/agentic-ai-patterns/">What&rsquo;s inside</a>
       </div>
+      <p class="note fp-note">Also on the playbook page: <a class="more" href="https://vamsipenmetsa.com/agentic-ai-patterns/#h-cli">an agent-ready store run from the Gumroad CLI</a>, with the terminal commands.</p>
     </div>
   </section>
 
@@ -139,7 +142,7 @@ footer a{color:var(--fg);font-weight:600}
       <li><b>Microsoft Frontier Transformation Engineer (TITAN)</b> &mdash; all tracks completed, <a href="https://www.credly.com/badges/19e499e2-183c-4906-ae64-a6fe1c39abbb" target="_blank" rel="noopener">verified on Credly</a></li>
       <li><b>EPAM CEO&rsquo;s Bravo Award</b> for AI adoption &middot; EPAM AI Ambassador &middot; Microsoft Copilot Champion</li>
       <li><b>15+ verified certifications</b> &mdash; Agentic AI Business Solutions Architect Expert, Azure Solutions Architect Expert, DevOps Engineer Expert, AWS AI Practitioner, GitHub Copilot</li>
-      <li><b>Author of <a href="https://vamsipenmetsa.com/agentic-ai-patterns/">Agentic AI Patterns</a></b> &mdash; free playbook with 650+ downloads, plus 10 more books in The Interviewer&rsquo;s Series</li>
+      <li><b>Author of <a href="https://vamsipenmetsa.com/agentic-ai-patterns/">Agentic AI Patterns</a></b> &mdash; free playbook with <span data-gr-live="downloads">650+</span> downloads, plus 10 more books in The Interviewer&rsquo;s Series</li>
       <li><b>31K+ LinkedIn followers</b> &middot; 6K+ subscribers to <em>The Architect&rsquo;s Edge</em> newsletter</li>
     </ul>
   </section>
@@ -199,5 +202,22 @@ footer a{color:var(--fg);font-weight:600}
   <footer>&copy; 2026 Vamsi Penmetsa &middot; Warsaw, Poland &middot; Official website: <a href="https://vamsipenmetsa.com/">vamsipenmetsa.com</a></footer>
 
 </main>
+<script>
+/* live Gumroad download count for the free playbook (public product JSON, no token). Keeps the printed text on any error. */
+(function(){
+  var nodes=document.querySelectorAll("[data-gr-live=downloads]");
+  if(!nodes.length||!window.fetch)return;
+  var c=new AbortController(),t=setTimeout(function(){c.abort()},6000);
+  fetch("https://vamsipenmetsa.gumroad.com/l/claude.json",{signal:c.signal,headers:{"Accept":"application/json"}})
+    .then(function(r){return r.ok?r.json():null})
+    .then(function(d){
+      if(!d||typeof d.sales_count!=="number"||d.sales_count<650||d.sales_count>1000000)return;
+      var v=d.sales_count.toLocaleString("en-US");
+      nodes.forEach(function(n){n.textContent=v});
+    })
+    .catch(function(){})
+    .then(function(){clearTimeout(t)});
+})();
+</script>
 </body>
 </html>
